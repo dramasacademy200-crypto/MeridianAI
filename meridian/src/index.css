@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #fafafa;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  html.dark body {
+    background-color: #0b0e14;
+    color: #f1f5f9;
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* Markdown prose formatting */
+.prose-meridian {
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: inherit;
+}
+
+.prose-meridian > *:first-child {
+  margin-top: 0;
+}
+
+.prose-meridian > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose-meridian h1,
+.prose-meridian h2,
+.prose-meridian h3,
+.prose-meridian h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.4em;
+  margin-bottom: 0.55em;
+  text-wrap: balance;
+}
+
+.prose-meridian h1 { font-size: 1.4rem; }
+.prose-meridian h2 { font-size: 1.2rem; }
+.prose-meridian h3 { font-size: 1.05rem; }
+
+.prose-meridian p {
+  margin-top: 0.65em;
+  margin-bottom: 0.65em;
+}
+
+.prose-meridian ul,
+.prose-meridian ol {
+  margin-top: 0.6em;
+  margin-bottom: 0.75em;
+  padding-left: 1.45em;
+}
+
+.prose-meridian ul {
+  list-style-type: disc;
+}
+
+.prose-meridian ol {
+  list-style-type: decimal;
+}
+
+.prose-meridian li {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+.prose-meridian a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html.dark .prose-meridian a {
+  color: #60a5fa;
+}
+
+.prose-meridian blockquote {
+  margin: 1em 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.625rem;
+  background-color: rgba(15, 23, 42, 0.035);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+html.dark .prose-meridian blockquote {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prose-meridian table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-meridian th,
+.prose-meridian td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  text-align: left;
+}
+
+html.dark .prose-meridian th,
+html.dark .prose-meridian td {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.prose-meridian th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+html.dark .prose-meridian th {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.prose-meridian hr {
+  border: none;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  margin: 1.25em 0;
+}
+
+html.dark .prose-meridian hr {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

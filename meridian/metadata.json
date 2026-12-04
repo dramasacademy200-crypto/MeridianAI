@@ -1,0 +1,6 @@
+{
+  "name": "Meridian",
+  "description": "Unified AI workspace for deep reasoning, live web search, multimodal file analysis, interactive code canvas, voice transcription, and studio speech synthesis.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
